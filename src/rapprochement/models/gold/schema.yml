@@ -1,0 +1,31 @@
+models:
+  - name: expected_payments
+    columns:
+      - name: expected_id
+        data_tests: [unique, not_null]
+  - name: matches
+    description: Paires candidates (attendu, virement) ; is_ambiguous = plusieurs candidats.
+  - name: reconciliation
+    description: Une ligne par paiement attendu avec statut et cause.
+    columns:
+      - name: expected_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [matched, matched_with_difference, ambiguous, missing]}
+  - name: unexpected_transfers
+    columns:
+      - name: trans_id
+        data_tests: [unique]
+  - name: order_status
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: exceptions_for_review
+    description: Liste CSV a transmettre a la comptabilite.
+  - name: kpi_summary
+    columns:
+      - name: kpi
+        data_tests: [unique, not_null]
