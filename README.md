@@ -17,8 +17,14 @@
 - `gold/` : les résultats (`expected_payments`, `matches`, `reconciliation`, `unexpected_transfers`, `order_status`, `strategy_comparison` en `.parquet`) et les fichiers à lire directement (`kpi_summary.csv`, `exceptions_for_review.csv`, `data_quality_issues.csv`)
 - `silver/hop/` et `quarantine/` : sorties du pipeline Hop
 
-**Reproduction** : les commandes complètes arrivent avec l'orchestration. Pour l'instant, la vérification indépendante se lance ainsi, après avoir copié `bronze/` et `gold/` en local :
+**Reproduction** : depuis le terminal du service Onyxia, une fois les prérequis en place.
 ```bash
-python3 src/verification/verify_results.py --bronze data/check/bronze --gold data/check/gold
+git clone https://github.com/arthur-ryd05/bigdata_project && cd bigdata_project
+uv sync
+bash src/run_pipeline.sh
 ```
-Elle recalcule l'appariement exact en Python pur, sans DuckDB, et s'arrête avec une erreur si un chiffre ne correspond pas.
+Le script enchaîne les quatre étapes : extraction du jeu Berka, dépôt du brut en bronze sur S3, `dbt build` (silver, gold et tous les tests), puis la vérification indépendante.
+- **Reprendre une étape.** Chaque étape peut être relancée seule sans rien casser : `bash src/run_pipeline.sh ingest`, `dbt` ou `verify`. Pour travailler dans dbt directement, on exporte d'abord `LAKE_ROOT=s3://$KUBERNETES_NAMESPACE/gr05/rapprochement`, puis on lance par exemple `uv run dbt build --select reconciliation+` ou `uv run dbt retry` depuis `src/rapprochement/`.
+- **Si S3 refuse l'accès** (`InvalidAccessKeyId`, `ExpiredToken` ou `403`), les clés ont expiré : on recolle le script « AWS CLI » d'Onyxia et on recrée le secret DuckDB.
+- **Dans le cluster.** L'ingestion tourne aussi en Job Kubernetes : `bash k8s/create-config.sh`, puis `kubectl apply -f k8s/job-ingest-bronze.yaml` et `kubectl logs job/rappro-ingest-bronze -c upload`.
+- **Vérification.** `src/verification/verify_results.py` refait l'appariement exact en Python pur, sans DuckDB, à partir des fichiers bruts, et compare ses chiffres au gold. Il s'arrête en erreur au moindre écart.
