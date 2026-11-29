@@ -1,0 +1,38 @@
+# Cas construits a la main : les donnees reelles ne declenchent ni ambiguite ni
+# passe 2/3 (100 % d'appariements exacts), ces tests couvrent donc la logique.
+# Lancer apres un premier build : dbt test --select test_type:unit
+unit_tests:
+  - name: matches_cascade_cases
+    description: >
+      E1 exact ; E2 deux virements identiques (ambigu cote releve) ; E3/E4 deux ordres
+      identiques pour un virement (ambigu cote journal) ; E5 montant modifie ;
+      E6 beneficiaire modifie ; E7 sans virement ; T7 virement sans ordre.
+    model: matches
+    given:
+      - input: ref('expected_payments')
+        rows:
+          - {expected_id: E1, account_id: 1, bank_to: AB, account_to: '00000001', amount: 100, expected_month: '1998-07-01'}
+          - {expected_id: E2, account_id: 2, bank_to: CD, account_to: '00000002', amount: 200, expected_month: '1998-07-01'}
+          - {expected_id: E3, account_id: 3, bank_to: EF, account_to: '00000003', amount: 300, expected_month: '1998-07-01'}
+          - {expected_id: E4, account_id: 3, bank_to: EF, account_to: '00000003', amount: 300, expected_month: '1998-07-01'}
+          - {expected_id: E5, account_id: 5, bank_to: GH, account_to: '00000005', amount: 500, expected_month: '1998-07-01'}
+          - {expected_id: E6, account_id: 6, bank_to: IJ, account_to: '00000006', amount: 600, expected_month: '1998-07-01'}
+          - {expected_id: E7, account_id: 7, bank_to: MN, account_to: '00000007', amount: 700, expected_month: '1998-07-01'}
+      - input: ref('stg_transfers')
+        rows:
+          - {trans_id: 1, account_id: 1, bank: AB, account: '00000001', amount: 100, trans_month: '1998-07-01'}
+          - {trans_id: 2, account_id: 2, bank: CD, account: '00000002', amount: 200, trans_month: '1998-07-01'}
+          - {trans_id: 3, account_id: 2, bank: CD, account: '00000002', amount: 200, trans_month: '1998-07-01'}
+          - {trans_id: 4, account_id: 3, bank: EF, account: '00000003', amount: 300, trans_month: '1998-07-01'}
+          - {trans_id: 5, account_id: 5, bank: GH, account: '00000005', amount: 550, trans_month: '1998-07-01'}
+          - {trans_id: 6, account_id: 6, bank: KL, account: '00000099', amount: 600, trans_month: '1998-07-01'}
+          - {trans_id: 7, account_id: 7, bank: OP, account: '00000077', amount: 999, trans_month: '1998-07-01'}
+    expect:
+      rows:
+        - {expected_id: E1, trans_id: 1, match_pass: exact, is_ambiguous: false}
+        - {expected_id: E2, trans_id: 2, match_pass: exact, is_ambiguous: true}
+        - {expected_id: E2, trans_id: 3, match_pass: exact, is_ambiguous: true}
+        - {expected_id: E3, trans_id: 4, match_pass: exact, is_ambiguous: true}
+        - {expected_id: E4, trans_id: 4, match_pass: exact, is_ambiguous: true}
+        - {expected_id: E5, trans_id: 5, match_pass: amount_changed, is_ambiguous: false}
+        - {expected_id: E6, trans_id: 6, match_pass: beneficiary_changed, is_ambiguous: false}
