@@ -10,3 +10,20 @@ rapprochement:
       extensions: [httpfs]
       settings:
         TimeZone: UTC
+    # Cible des Jobs Kubernetes : pas de secret persistant dans le pod,
+    # le secret DuckDB est construit depuis les variables injectees par le Secret k8s.
+    k8s:
+      type: duckdb
+      path: /tmp/rapprochement.duckdb
+      threads: 2
+      extensions: [httpfs]
+      settings:
+        TimeZone: UTC
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('AWS_ACCESS_KEY_ID') }}"
+          secret: "{{ env_var('AWS_SECRET_ACCESS_KEY') }}"
+          session_token: "{{ env_var('AWS_SESSION_TOKEN', '') }}"
+          endpoint: "{{ env_var('AWS_S3_ENDPOINT') }}"
+          region: "{{ env_var('AWS_DEFAULT_REGION', 'us-east-1') }}"
+          url_style: path
