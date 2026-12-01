@@ -29,3 +29,5 @@ models:
     columns:
       - name: kpi
         data_tests: [unique, not_null]
+  - name: data_quality_issues
+    description: Problemes de qualite mesures sur le brut (CSV), avec lignes touchees et traitement.
