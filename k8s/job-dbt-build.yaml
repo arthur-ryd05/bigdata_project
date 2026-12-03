@@ -46,8 +46,8 @@ spec:
             - configMapRef: {name: rappro-s3-config}
             - secretRef: {name: rappro-s3-credentials}
           resources:
-            requests: {cpu: 500m, memory: 1Gi}
-            limits: {cpu: "1", memory: 2Gi}
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
           volumeMounts:
             - {name: work, mountPath: /work}
       volumes:
