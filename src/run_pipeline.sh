@@ -36,4 +36,8 @@ if [[ "$STEP" == all || "$STEP" == verify ]]; then
   aws s3 --profile default cp --recursive "$LAKE_ROOT/gold/" data/check/gold/ \
     --exclude '*' --include '*.csv'
   python3 src/verification/verify_results.py --bronze data/check/bronze --gold data/check/gold
+  if aws s3 --profile default ls "$LAKE_ROOT/silver/hop/" >/dev/null 2>&1; then
+    log "comparaison silver Hop / silver dbt"
+    duckdb -c "SET VARIABLE lake = '$LAKE_ROOT';" -f src/verification/compare_hop_dbt.sql
+  fi
 fi
