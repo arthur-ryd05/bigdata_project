@@ -15,7 +15,7 @@ Les captures 01 à 07 viennent du namespace d'Arthur (`user-a-reynaud-ece`), les
 | `06_verification.jpg` | `VERIFICATION REUSSIE`, tous les indicateurs OK | `bash src/run_pipeline.sh verify` |
 | `07_duckdb_gold.jpg` | Lecture directe de `kpi_summary.csv` sur S3 | DuckDB `from read_csv('s3://…/gold/kpi_summary.csv')` |
 | `08_k8s_job_ingest.jpg` | Job d'ingestion `Complete` et ses logs | `kubectl apply -f k8s/job-ingest-bronze.yaml`, `kubectl logs job/rappro-ingest-bronze -c upload` |
-| `09_k8s_job_dbt.jpg` | Job dbt `Complete`, logs dbt : 46 PASS | `kubectl logs job/rappro-dbt-build -c dbt` |
+| `09_k8s_job_dbt.jpg` | Job dbt `Complete`, logs dbt : 46 PASS (commit 908a95d) ; sur le code final, voir `historique/arthur/c18_11_job_dbt_logs_pass48.jpg` (48 PASS) | `kubectl logs job/rappro-dbt-build -c dbt` |
 | `10_benchmarks.jpg` | DuckDB, pandas et Spark : 34 962 paires chacun ; CSV contre Parquet | `uv run python src/benchmarks/bench_alternatives.py --bronze data/bronze --silver data/check/silver` |
 | `11_hop_pipeline.jpg` | Pipeline Hop exécuté, 34 962 lignes écrites | Hop Web › onglet *Metrics* |
 | `12_hop_vs_dbt.jpg` | Comparaison Hop / dbt : 0 ligne d'écart dans les deux sens | `bash src/run_pipeline.sh verify` |
