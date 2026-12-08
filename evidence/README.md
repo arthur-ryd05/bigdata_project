@@ -7,7 +7,7 @@ Les captures 01 à 07 viennent du namespace d'Arthur (`user-a-reynaud-ece`), les
 
 | Fichier | Ce qu'on y voit | Commande ou écran |
 |---|---|---|
-| `01_onyxia_service.jpg` | Service `vscode-pyspark` démarré, namespace visible | Portail Onyxia › Mes services |
+| `01_onyxia_service.jpg` | Service `vscode-pyspark` déployé et pod `Running` dans le namespace | `helm list`, `kubectl get pods` |
 | `02_s3_bronze.jpg` | Extraction (3,40 Mo) et contenu de `bronze/` | `bash src/run_pipeline.sh ingest` |
 | `03_s3_metadata.jpg` | Métadonnées `source`, `commit` et `sha256` de `trans.asc` | `aws s3api head-object --bucket $KUBERNETES_NAMESPACE --key gr05/rapprochement/bronze/trans.asc` |
 | `04_dbt_build.jpg` | `dbt build` : 48 PASS, `Completed successfully` | `bash src/run_pipeline.sh dbt` |

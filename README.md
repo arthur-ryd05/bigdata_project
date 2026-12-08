@@ -2,6 +2,8 @@
 
 **Auteurs** : REYNAUD Arthur, VAZ-SAMPAIO-DESTOT Léo
 
+**Rapport** : [`report/Rapport_Gr05_REYNAUD_VAZ-SAMPAIO-DESTOT.pdf`](report/Rapport_Gr05_REYNAUD_VAZ-SAMPAIO-DESTOT.pdf) (4 pages).
+
 **Prérequis** : un service `vscode-pyspark` lancé sur Onyxia, qui fournit déjà AWS CLI, DuckDB et `kubectl`. Les dépendances Python (dont `dbt-duckdb`) s'installent avec `uv sync`. Pour l'accès au stockage, on colle dans le terminal le script « AWS CLI » de la page S3 d'Onyxia, puis on crée le secret DuckDB `s3_onyxia_connection` comme dans le lab DuckDB. Les clés expirent au bout de quelques heures : il faut alors recoller le script.
 
 **Dataset** : on a choisi le *Berka Financial Dataset*, publié pour le PKDD'99 Discovery Challenge. Ce sont de vraies données de clients d'une banque tchèque entre 1993 et 1998, anonymisées.

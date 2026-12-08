@@ -7,7 +7,7 @@
         --bronze data/bronze --silver data/check/silver --repeat 5
 
 A lancer avec uv run (duckdb et pandas sont dans les dependances du projet ; pyspark
-est fourni par le service vscode-pyspark). Lancer avant `bash src/run_pipeline.sh verify`
+est fourni par le service vscode-pyspark). Lancer d abord `bash src/run_pipeline.sh verify`
 pour disposer de data/check/silver.
 Requete mesuree : jointure sur la cle complete, sans le mois ni la regle 1-1. Chaque ordre
 etant execute au plus une fois par mois, elle donne le meme nombre de paires que la passe
