@@ -26,4 +26,4 @@ L'onglet *Metrics* de Hop Web n'affiche ni namespace ni heure : la capture 11 es
 
 ## Historique
 
-`historique/arthur/` et `historique/leo/` gardent les captures prises au fil des commits (préfixe = numéro du commit), dans le namespace de chacun. Elles montrent que chaque étape a été exécutée et vérifiée au moment où elle a été commitée.
+Les captures 01 à 14 ci-dessus ont été refaites sur le code final (6-8 décembre). `historique/arthur/` et `historique/leo/` gardent, elles, les captures prises au moment de chaque commit, du 26 novembre au 7 décembre, dans le namespace de chacun. Le préfixe donne le numéro du commit (`c09_03_...` : commit 9, troisième capture) ; la date affichée sur la capture correspond à celle du commit dans `git log`. Elles montrent que chaque étape a été exécutée et vérifiée au fil du projet, pas seulement à la fin.

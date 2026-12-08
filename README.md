@@ -2,8 +2,6 @@
 
 **Auteurs** : REYNAUD Arthur, VAZ-SAMPAIO-DESTOT Léo
 
-**Rapport** : [`report/Rapport_Gr05_REYNAUD_VAZ-SAMPAIO-DESTOT.pdf`](report/Rapport_Gr05_REYNAUD_VAZ-SAMPAIO-DESTOT.pdf) (4 pages).
-
 **Prérequis** : un service `vscode-pyspark` lancé sur Onyxia, qui fournit déjà AWS CLI, DuckDB et `kubectl`. Les dépendances Python (dont `dbt-duckdb`) s'installent avec `uv sync`. Pour l'accès au stockage, on colle dans le terminal le script « AWS CLI » de la page S3 d'Onyxia, puis on crée le secret DuckDB `s3_onyxia_connection` comme dans le lab DuckDB. Les clés expirent au bout de quelques heures : il faut alors recoller le script.
 
 **Dataset** : on a choisi le *Berka Financial Dataset*, publié pour le PKDD'99 Discovery Challenge. Ce sont de vraies données de clients d'une banque tchèque entre 1993 et 1998, anonymisées.
@@ -32,4 +30,4 @@ Le script enchaîne les quatre étapes : extraction du jeu Berka, dépôt du bru
 - **Hop.** Une deuxième chaîne bronze → silver du relevé tourne dans Apache Hop (`src/hop/`, mode d'emploi dans `src/hop/README.md`). `bash src/run_pipeline.sh verify` la compare à dbt dès que `silver/hop/` existe : on attend 0 ligne d'écart.
 - **Vérification.** `src/verification/verify_results.py` refait l'appariement exact en Python pur, sans DuckDB, à partir des fichiers bruts, et compare ses chiffres au gold. Il s'arrête en erreur au moindre écart.
 - **Mesures.** Après un `verify`, `uv run python src/benchmarks/bench_alternatives.py --bronze data/bronze --silver data/check/silver` compare DuckDB, pandas et Spark, puis la lecture du CSV et du Parquet.
-- **Preuves.** Les 14 captures numérotées sont dans `evidence/` (détail dans `evidence/README.md`), avec le namespace Onyxia et l'heure. Les captures prises à chaque commit sont dans `evidence/historique/`.
+- **Preuves et rapport.** Les 14 captures numérotées de `evidence/` (détail dans `evidence/README.md`) ont été refaites sur le code final, du 6 au 8 décembre, avec le namespace Onyxia et l'heure. `evidence/historique/` garde les captures prises au fil des commits, du 26 novembre au 7 décembre : le préfixe `cNN` donne le numéro du commit, donc la date se lit sur la capture et sur l'historique Git. Le rapport (4 pages) est dans `report/`.
